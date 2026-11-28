@@ -1,58 +1,50 @@
-# OWASP Juice Shop Security Assessment
+# OWASP Juice Shop Walkthrough
 
-> **Spoiler Warning:** This repository contains step-by-step walkthroughs, payloads, and screenshots for OWASP Juice Shop challenges. If you are attempting the challenges yourself, proceed with caution.
+> **Spoiler Warning:** This repository contains walkthroughs, payloads, and screenshots for OWASP Juice Shop challenges.
 
-## Project Purpose & Scope
+This repo documents my hands-on security testing and learning notes for **OWASP Juice Shop (`v20.3.0`)**. All testing was done locally against an authorized, intentionally vulnerable lab instance running at `http://localhost:3000`.
 
-This repository documents an evidence-based security assessment and hands-on learning walkthrough of **OWASP Juice Shop** (`v20.3.0`), an intentionally vulnerable web application.
+## Environment
 
-- **Authorized Training Environment:** All testing and exploitation documented here were performed locally in an authorized, intentionally vulnerable OWASP Juice Shop training lab (`http://localhost:3000`). Nothing in this repository represents real-world penetration testing or unauthorized access.
-- **Primary Source of Truth:** This GitHub repository serves as the primary technical source of truth for all completed challenges across all difficulty levels documented so far.
+- **Target:** OWASP Juice Shop `v20.3.0` (`npm start` on Node.js `v24.21.0`, Linux `x64`, port `3000`)
+- **Tools used:**
+  - Chromium / Chrome browser & DevTools (`Elements` and `Sources` panels)
+  - Burp Suite Community Edition `v2026.9` (`Proxy -> Intercept` and Request/Response editor)
+  - CyberChef (URL encoding)
 
-## Environment & Methodology
-
-As evidenced in the assessment setup screenshots:
-- **Target Application:** OWASP Juice Shop `v20.3.0` running locally via `npm start` on Node.js `v24.21.0` (Linux `x64`), listening on `http://localhost:3000` ([Startup Evidence](Evidence/env-01-juice-shop-startup.png)).
-- **Tools Observed:**
-  - **Burp Suite Community Edition `v2026.9`** (`Proxy -> Intercept` and `Request`/`Response` message editor, plus Burp's embedded Chromium browser) ([Burp Setup](Evidence/env-02-burp-suite-ready.png)).
-  - **Chromium / Chrome Web Browser & DevTools** (`Elements` and `Sources` panels) ([Initial Storefront](Evidence/env-03-storefront-initial.png)).
-  - **CyberChef** (used for URL encoding).
-
-See [Methodology](Reports/Methodology.md) and [Final Assessment Report](Reports/Final-Assessment-Report.md) for full details.
+![Local Juice Shop startup](Evidence/env-01-juice-shop-startup.png)
+*OWASP Juice Shop v20.3.0 running locally on port 3000.*
 
 ## Progress Tracker
 
-> Counts below reflect only challenges with direct completion evidence in the current documentation batch (17 challenges total out of 186 shown on the Juice Shop `v20.3.0` Score Board).
+So far I have completed and documented **17 challenges** (out of 186 on the Juice Shop `v20.3.0` Score Board):
 
-| Difficulty | Completed & Documented | Status | Link |
+| Difficulty | Completed | Status | Guide |
 |---|---|---|---|
-| **1-Star** | 12 | In Progress (12/27 on Score Board) | [1-Star Challenges](Challenges/1-Star/README.md) |
-| **2-Star** | 3 | In Progress (3/29 on Score Board) | [2-Star Challenges](Challenges/2-Star/README.md) |
-| **3-Star** | 2 | In Progress (2/51 on Score Board) | [3-Star Challenges](Challenges/3-Star/README.md) |
-| **4-Star** | 0 | Not Yet Documented (0/40 on Score Board) | [4-Star Challenges](Challenges/4-Star/README.md) |
-| **5-Star** | 0 | Not Yet Documented (0/25 on Score Board) | [5-Star Challenges](Challenges/5-Star/README.md) |
+| **1-Star** | 12 / 27 | In Progress | [1-Star Walkthroughs](Challenges/1-Star/README.md) |
+| **2-Star** | 3 / 29 | In Progress | [2-Star Walkthroughs](Challenges/2-Star/README.md) |
+| **3-Star** | 2 / 51 | In Progress | [3-Star Walkthroughs](Challenges/3-Star/README.md) |
+| **4-Star** | 0 / 40 | Not Started | [4-Star Walkthroughs](Challenges/4-Star/README.md) |
+| **5-Star** | 0 / 25 | Not Started | [5-Star Walkthroughs](Challenges/5-Star/README.md) |
 
 ## Repository Structure
 
 ```text
-OWASP-Juice-Shop-Security-Assessment/
-├── README.md                       # Project overview & progress tracker
-├── Evidence/                       # Shared environment-setup screenshots
+├── README.md
+├── Evidence/                  # Local lab setup screenshot
 ├── Challenges/
-│   ├── 1-Star/                     # Completed 1-star challenges + Evidence/
-│   ├── 2-Star/                     # Completed 2-star challenges + Evidence/
-│   ├── 3-Star/                     # Completed 3-star challenges + Evidence/
-│   ├── 4-Star/                     # Placeholder index (0 completed so far)
-│   └── 5-Star/                     # Placeholder index (0 completed so far)
+│   ├── 1-Star/README.md       # 12 completed 1-star walkthroughs + Evidence/
+│   ├── 2-Star/README.md       # 3 completed 2-star walkthroughs + Evidence/
+│   ├── 3-Star/README.md       # 2 completed 3-star walkthroughs + Evidence/
+│   ├── 4-Star/README.md       # Not documented yet
+│   └── 5-Star/README.md       # Not documented yet
 ├── Reports/
-│   ├── Methodology.md              # Documented testing approach & tools
-│   └── Final-Assessment-Report.md  # Summary of findings & defensive lessons
+│   ├── Methodology.md
+│   └── Final-Assessment-Report.md
 └── References/
-    └── References.md               # Relevant OWASP & tool references
+    └── References.md
 ```
 
-Each completed challenge resides in its own folder under `Challenges/<Difficulty>/<Challenge-Name>/` containing a `README.md` walkthrough and an `Evidence/` subfolder with sequentially numbered screenshots.
+## Disclaimer
 
-## Responsible Use & Educational Disclaimer
-
-All techniques, payloads, and observations in this repository are strictly for **educational purposes** and **authorized security training** within intentionally vulnerable lab environments such as OWASP Juice Shop. Do not apply these techniques against systems without explicit written authorization.
+Everything here is strictly for educational practice in an intentionally vulnerable training environment (`OWASP Juice Shop`). Do not test these techniques on any system without permission.
