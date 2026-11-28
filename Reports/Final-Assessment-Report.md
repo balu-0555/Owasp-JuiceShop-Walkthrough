@@ -1,0 +1,33 @@
+# Final Assessment Report (Current Batch)
+
+> **Disclaimer:** All findings documented in this report were observed in a local, authorized **OWASP Juice Shop `v20.3.0`** training environment (`http://localhost:3000`). This is an educational portfolio assessment, not a real-world penetration test.
+
+## Executive Summary
+
+In the current assessment batch, **17 challenges** were completed and verified with screenshot evidence across three difficulty levels:
+- **1-Star:** 12 completed
+- **2-Star:** 3 completed
+- **3-Star:** 2 completed
+- **4-Star / 5-Star:** 0 completed in this batch
+
+## Summary of Demonstrated Results
+
+| Category | Challenges Demonstrated | Key Observation |
+|---|---|---|
+| **Injection (SQLi)** | `Login Admin` (2★), `Login Jim` (3★), `Login Bender` (3★) | Unparameterized login query allowed authentication bypass via `admin'or 1=1--` and `jim@juice-sh.op'--` on `POST /rest/user/login`. |
+| **Broken Access Control** | `Admin Section` (2★), `Five-Star Feedback` (2★), `Web3 Sandbox` (1★) | Unlinked routes (`/#/web3-sandbox`, `/#/administration`) and administrative feedback deletion were accessible. |
+| **XSS** | `DOM XSS` (1★), `Bonus Payload` (1★) | Search query parameter `q` rendered unsanitized `<iframe>` HTML, executing `javascript:alert(\`xss\`)`. |
+| **Improper Input Validation** | `Zero Stars` (1★), `Missing Encoding` (1★) | Client-side rating slider could be bypassed via Burp Suite on `POST /api/Feedbacks/`; unencoded `#` in image path broke rendering until encoded as `%23`. |
+| **Sensitive Data Exposure** | `Confidential Document` (1★) | `/ftp/` directory listing exposed `acquisitions.md`. |
+| **Security Misconfiguration** | `Error Handling` (1★) | Single-quote input (`admin'`) on login provoked an unhandled `[object Object]` error. |
+| **Unvalidated Redirects** | `Outdated Allowlist` (1★) | Legacy `./redirect?to=...` cryptocurrency URL remained in `main.js` and was still active. |
+| **Observability Failures** | `Exposed Metrics` (1★) | Unauthenticated `/metrics` endpoint exposed Prometheus operational telemetry. |
+| **Miscellaneous / Discovery** | `Score Board` (1★), `Privacy Policy` (1★), `Mass Dispel` (1★) | Hidden Score Board route, Privacy Policy navigation, and multi-notification dismissal were demonstrated. |
+
+## General Defensive Recommendations *(Distinct from Demonstrated Lab Actions)*
+
+1. **Use Parameterized Queries:** Eliminate SQL injection in authentication and data-access layers by using prepared statements or safe ORM parameterization.
+2. **Enforce Server-Side Validation & Authorization:** Never rely on client-side UI constraints (sliders, hidden routes) for security; validate all inputs and enforce RBAC on every API endpoint.
+3. **Sanitize DOM Output & Apply CSP:** Avoid unsafe HTML injection sinks in SPAs and deploy a restrictive Content Security Policy.
+4. **Harden File Serving & Monitoring Endpoints:** Disable directory listings, store confidential files outside public web roots, and restrict `/metrics` endpoints to authenticated internal networks.
+5. **Normalize Error Handling:** Catch all exceptions server-side and return generic, consistent error responses without internal objects or stack traces.
