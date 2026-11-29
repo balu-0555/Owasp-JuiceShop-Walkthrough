@@ -29,6 +29,8 @@ I have solved **23 / 111 Hacking Challenges (`20%`)** so far (**`23 / 186`** tot
 | **5-Star** | 0 / 18 | 0 / 25 | Not Started | [5-Star Challenges](Challenges/5-Star/README.md) |
 | **6-Star** | 0 / 12 | 0 / 14 | Not Started | *(No walkthroughs yet)* |
 
+> **Why 111 vs. 186?** Juice Shop `v20.3.0` has **111 Hacking Challenges** (the cards shown on the Score Board) plus **75 Coding Challenges** (the `</>` *Find It* / *Fix It* code exercises attached to cards tagged `With Coding Challenge`), making **186** total challenges (`23/111 = 20%` Hacking, `0%` Coding).
+
 ## Folder Layout
 
 ```text
