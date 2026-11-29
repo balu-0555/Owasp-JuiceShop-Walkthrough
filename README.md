@@ -6,7 +6,7 @@ These are my hands-on notes from working through **OWASP Juice Shop (`v20.3.0`)*
 
 ## Lab Setup
 
-- **App:** OWASP Juice Shop `v20.3.0` (`npm start` on Node.js `v24.21.0`, port `3000`)
+- **App:** [OWASP Juice Shop](https://github.com/juice-shop/juice-shop) `v20.3.0` (`npm start` on Node.js `v24.21.0`, port `3000`)
 - **Tools:**
   - Chromium / Chrome & DevTools (`Elements`, `Console`, `Sources`)
   - Burp Suite Community Edition `v2026.9` (`Proxy -> Intercept`, `Intruder`, Request/Response)
