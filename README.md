@@ -27,6 +27,7 @@ I have documented **23 challenges** so far (out of 186 on the Juice Shop `v20.3.
 | **3-Star** | 2 / 51 | In Progress | [3-Star Challenges](Challenges/3-Star/README.md) |
 | **4-Star** | 0 / 40 | Not Started | [4-Star Challenges](Challenges/4-Star/README.md) |
 | **5-Star** | 0 / 25 | Not Started | [5-Star Challenges](Challenges/5-Star/README.md) |
+| **6-Star** | 0 / 14 | Not Started | *(No walkthroughs yet)* |
 
 ## Folder Layout
 

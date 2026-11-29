@@ -4,11 +4,13 @@
 
 ## Executive Summary
 
-In the current assessment batch, **23 challenges** were completed and verified with screenshot evidence across three difficulty levels:
-- **1-Star:** 12 completed
-- **2-Star:** 9 completed
-- **3-Star:** 2 completed
-- **4-Star / 5-Star:** 0 completed in this batch
+In the current assessment, **23 / 186 challenges** are completed and verified with screenshot evidence (`20%` Hacking Challenges, `0%` Coding Challenges):
+- **1-Star:** 12 / 27 completed
+- **2-Star:** 9 / 29 completed
+- **3-Star:** 2 / 51 completed
+- **4-Star:** 0 / 40 completed
+- **5-Star:** 0 / 25 completed
+- **6-Star:** 0 / 14 completed
 
 ## Summary of Demonstrated Results
 
