@@ -4,13 +4,13 @@
 
 ## Executive Summary
 
-In the current assessment, **23 / 186 challenges** are completed and verified with screenshot evidence (`20%` Hacking Challenges, `0%` Coding Challenges):
-- **1-Star:** 12 / 27 completed
-- **2-Star:** 9 / 29 completed
-- **3-Star:** 2 / 51 completed
-- **4-Star:** 0 / 40 completed
-- **5-Star:** 0 / 25 completed
-- **6-Star:** 0 / 14 completed
+In the current assessment, **23 / 111 Hacking Challenges (`20%`)** are completed and verified with screenshot evidence (**`23 / 186`** total including Coding Challenges):
+- **1-Star:** 12 / 13 hacking (`12 / 27` incl. coding)
+- **2-Star:** 9 / 19 hacking (`9 / 29` incl. coding)
+- **3-Star:** 2 / 27 hacking (`2 / 51` incl. coding)
+- **4-Star:** 0 / 22 hacking (`0 / 40` incl. coding)
+- **5-Star:** 0 / 18 hacking (`0 / 25` incl. coding)
+- **6-Star:** 0 / 12 hacking (`0 / 14` incl. coding)
 
 ## Summary of Demonstrated Results
 

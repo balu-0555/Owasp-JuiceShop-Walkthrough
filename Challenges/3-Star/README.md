@@ -1,4 +1,4 @@
-# 3-Star Challenges (2 / 51 Completed)
+# 3-Star Challenges (2 / 27 Hacking Challenges Completed)
 
 My walkthroughs for the 2 3-star challenges I solved in my local OWASP Juice Shop (`v20.3.0`) lab.
 
