@@ -20,7 +20,7 @@
 
 ## Approach Observed
 
-1. **Environment Initialization:** Start OWASP Juice Shop locally and verify Burp Suite proxy interception and browser connectivity (`../Evidence/env-01-juice-shop-startup.png`).
+1. **Environment Initialization:** Start OWASP Juice Shop locally and verify Burp Suite proxy interception and browser connectivity (`../Evidence/env-01-juice-shop-startup.png`, `../Evidence/env-02-burp-suite-ready.png`, `../Evidence/env-03-storefront-initial.png`).
 2. **Score Board Discovery & Tracking:** Locate the hidden `/#/score-board` route and select challenges across difficulty levels.
 3. **Manual Exploration & Inspection:**
    - Test UI workflows (Login, Customer Feedback, About Us, Photo Wall, Account Privacy & Security).
