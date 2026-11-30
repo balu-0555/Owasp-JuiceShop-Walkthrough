@@ -1,6 +1,6 @@
-# 2-Star Challenges (9 / 19 Hacking Challenges Completed)
+# 2-Star Challenges (17 / 19 Hacking Challenges Completed)
 
-My walkthroughs for the 9 2-star challenges I solved in my local OWASP Juice Shop (`v20.3.0`) lab.
+My walkthroughs for the 17 2-star challenges I solved in my local OWASP Juice Shop (`v20.3.0`) lab.
 
 ---
 
@@ -164,3 +164,146 @@ On the **Administration** page (`/#/administration`), I found the 5-star feedbac
 3. I cleared `"email"`, `"password"`, and `"passwordRepeat"` to empty strings (`""`) and forwarded the request. The server accepted the empty registration and solved **Empty User Registration**.
 
 ![Empty User Registration solved](Empty-User-Registration/Evidence/empty-user-reg-03-solved.png)
+
+---
+
+## 10. Login MC SafeSearch
+
+![Login MC SafeSearch card](Login-MC-SafeSearch/Evidence/login-mc-safesearch-01-card.png)
+
+1. I opened the **Juice Shop "Permafrost" 2020 Edition** product and checked its reviews, which showed a review from `mc.safesearch@juice-sh.op`.
+
+![Permafrost product modal](Login-MC-SafeSearch/Evidence/login-mc-safesearch-02-product-modal.png)
+![MC SafeSearch review](Login-MC-SafeSearch/Evidence/login-mc-safesearch-03-review.png)
+
+2. Searching for MC SafeSearch turned up the *Protect Ya Passwordz* music video on IMVDb (`https://imvdb.com/video/mc-safesearch/protect-ya-passwordz`). Watching the video at `0:38` gave away the clue: *"mine's my dog mr."*, referring to `Mr. N00dles`.
+
+![IMVDb page for Protect Ya Passwordz](Login-MC-SafeSearch/Evidence/login-mc-safesearch-04-imvdb.png)
+![Video captions clue](Login-MC-SafeSearch/Evidence/login-mc-safesearch-05-video-clue.png)
+
+3. Trying `mr.noodle` on the login form failed, so I tested `Mr. N00dles` in Burp Repeater against `POST /rest/user/login`, which returned `200 OK` and solved **Login MC SafeSearch**.
+
+![Failed login attempt](Login-MC-SafeSearch/Evidence/login-mc-safesearch-06-login-attempt.png)
+![Burp login with Mr. N00dles](Login-MC-SafeSearch/Evidence/login-mc-safesearch-07-burp-login.png)
+![Login MC SafeSearch solved](Login-MC-SafeSearch/Evidence/login-mc-safesearch-08-solved.png)
+
+---
+
+## 11. Meta Geo Stalking
+
+![Meta Geo Stalking card](Meta-Geo-Stalking/Evidence/meta-geo-stalking-01-card.png)
+
+1. On the **Photo Wall**, John (`© j0hNny`) had uploaded a forest hiking photo (`"I love going hiking here..."`).
+
+![John's hiking photo](Meta-Geo-Stalking/Evidence/meta-geo-stalking-02-photo-wall.png)
+
+2. I downloaded the image (`favorite-hiking-place.png`) and ran `exiftool favorite-hiking-place.png`, which still had the GPS coordinates in its EXIF metadata: `36 deg 57' 31.38" N, 84 deg 20' 53.58" W`.
+
+![Exiftool GPS coordinates](Meta-Geo-Stalking/Evidence/meta-geo-stalking-03-exiftool.png)
+
+3. Searching those coordinates on Google pointed to **Daniel Boone National Forest** in Kentucky.
+
+![Google lookup for GPS coordinates](Meta-Geo-Stalking/Evidence/meta-geo-stalking-04-gps-lookup.png)
+
+4. I used `Daniel Boone National Forest` as the security question answer on `/#/forgot-password` for `john@juice-sh.op` and reset his password, solving **Meta Geo Stalking**.
+
+![Forgot password form for John](Meta-Geo-Stalking/Evidence/meta-geo-stalking-05-forgot-password.png)
+![Meta Geo Stalking solved](Meta-Geo-Stalking/Evidence/meta-geo-stalking-06-solved.png)
+
+---
+
+## 12. Misplaced IaC Files
+
+![Misplaced IaC Files card](Misplaced-IaC-Files/Evidence/misplaced-iac-01-card.png)
+
+1. I ran `ffuf` against `http://localhost:3000/FUZZ` using `directory-list-2.3-medium.txt` (`-fs 9984`), which discovered `/infrastructure`.
+
+![ffuf directory scan](Misplaced-IaC-Files/Evidence/misplaced-iac-02-ffuf.png)
+
+2. Opening `http://localhost:3000/infrastructure` in the browser showed a directory listing with `terraform/`, `docker-compose.yml`, and `Dockerfile`.
+
+![/infrastructure directory listing](Misplaced-IaC-Files/Evidence/misplaced-iac-03-infrastructure-dir.png)
+
+3. Opening `http://localhost:3000/infrastructure/terraform/variables.tf` displayed the Terraform config and solved **Misplaced IaC Files**.
+
+![Terraform variables.tf](Misplaced-IaC-Files/Evidence/misplaced-iac-04-variables-tf.png)
+![Misplaced IaC Files solved](Misplaced-IaC-Files/Evidence/misplaced-iac-05-solved.png)
+
+---
+
+## 13. NFT Takeover
+
+![NFT Takeover card](NFT-Takeover/Evidence/nft-takeover-01-card.png)
+
+1. On **About Us**, the **Customer Feedback** carousel had a 1-star review leaking the `/juicy-nft` route along with a 12-word BIP39 mnemonic phrase (`"purpose betray marriage blame crunch monitor spin slide donate sport lift clutch"`).
+
+![About Us page](NFT-Takeover/Evidence/nft-takeover-02-about-us.png)
+![Feedback leaking mnemonic](NFT-Takeover/Evidence/nft-takeover-03-feedback-mnemonic.png)
+
+2. I pasted that 12-word mnemonic into a **BIP39 Mnemonic Code Converter** (with `ETH - Ethereum`) and grabbed the derived private key for the first address (`m/44'/60'/0'/0/0`).
+
+![BIP39 Mnemonic Code Converter](NFT-Takeover/Evidence/nft-takeover-04-bip39-converter.png)
+![Derived Ethereum private key](NFT-Takeover/Evidence/nft-takeover-05-private-key.png)
+
+3. I went to `http://localhost:3000/#/juicy-nft`, pasted the private key, and clicked **Authenticate**, which took over the SBT wallet and solved **NFT Takeover**.
+
+![Juicy Chatbot SBT login](NFT-Takeover/Evidence/nft-takeover-06-juicy-nft-auth.png)
+![NFT Takeover solved](NFT-Takeover/Evidence/nft-takeover-07-solved.png)
+
+---
+
+## 14. Password Hash Leak
+
+![Password Hash Leak card](Password-Hash-Leak/Evidence/password-hash-leak-01-card.png)
+
+1. While logged in as `admin@juice-sh.op`, I checked the **User Profile** page and Network tab, then visited `http://localhost:3000/rest/user/whoami`.
+
+![User profile and Network tab](Password-Hash-Leak/Evidence/password-hash-leak-02-profile-network.png)
+![/rest/user/whoami response](Password-Hash-Leak/Evidence/password-hash-leak-03-whoami.png)
+
+2. Testing `localhost:3000/rest/user/whoami?callback=leak` showed the endpoint accepts query parameters (JSONP), and requesting `localhost:3000/rest/user/whoami?fields=password` returned the MD5 password hash (`0192023a7bbd73250516f069df18b500`), solving **Password Hash Leak**.
+
+![JSONP callback test](Password-Hash-Leak/Evidence/password-hash-leak-04-whoami-callback.png)
+![?fields=password hash leak](Password-Hash-Leak/Evidence/password-hash-leak-05-fields-password.png)
+![Password Hash Leak solved](Password-Hash-Leak/Evidence/password-hash-leak-06-solved.png)
+
+---
+
+## 15. Security Policy
+
+![Security Policy card](Security-Policy/Evidence/security-policy-01-card.png)
+
+I opened `http://localhost:3000/security.txt` in the browser to read the site's `security.txt` policy, which solved **Security Policy**.
+
+![security.txt contents](Security-Policy/Evidence/security-policy-02-security-txt.png)
+![Security Policy solved](Security-Policy/Evidence/security-policy-03-solved.png)
+
+---
+
+## 16. Visual Geo Stalking
+
+![Visual Geo Stalking card](Visual-Geo-Stalking/Evidence/visual-geo-stalking-01-card.png)
+
+1. On the **Photo Wall**, Emma (`© E=ma²`) had uploaded a photo of a white neoclassical building captioned `"My old workplace..."`.
+
+![Emma's Photo Wall upload](Visual-Geo-Stalking/Evidence/visual-geo-stalking-02-photo-wall.png)
+
+2. Running `exiftool emma.jpg` showed no GPS coordinates in the metadata, so I used a visual/reverse-image search to identify the building as **Kenaupark 23 in Haarlem, Netherlands**, where **ITsec** is located.
+
+![Exiftool on emma.jpg](Visual-Geo-Stalking/Evidence/visual-geo-stalking-03-exiftool.png)
+![OSINT lookup identifying Kenaupark 23](Visual-Geo-Stalking/Evidence/visual-geo-stalking-04-osint-lookup.png)
+
+3. Using `ITsec` as the security question answer on `/#/forgot-password` reset Emma's password and solved **Visual Geo Stalking**.
+
+![Visual Geo Stalking solved](Visual-Geo-Stalking/Evidence/visual-geo-stalking-05-solved.png)
+
+---
+
+## 17. Weird Crypto
+
+![Weird Crypto card](Weird-Crypto/Evidence/weird-crypto-01-card.png)
+
+In **Customer Feedback** (`/#/contact`), I submitted a comment telling the shop `"You should stop using MD5 for password hashing."` (based on the MD5 hash seen earlier), solved the CAPTCHA (`-2`), and hit **Submit**, which solved **Weird Crypto**.
+
+![Customer Feedback mentioning MD5](Weird-Crypto/Evidence/weird-crypto-02-feedback-md5.png)
+![Weird Crypto solved](Weird-Crypto/Evidence/weird-crypto-03-solved.png)
